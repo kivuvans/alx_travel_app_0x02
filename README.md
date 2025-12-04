@@ -1,10 +1,33 @@
-# ALX Travel App — Milestone 0x00  
-Models, Serializers, and Database Seeding
+alx_travel_app_0x01 – API Development for Listings & Bookings
 
-## Tasks Completed
-- Implemented Listing, Booking, and Review models.
-- Added serializers for API representation.
-- Created management command `seed` to populate the database.
-- Successfully tested database seeding.
+This project implements RESTful CRUD APIs for managing travel property listings and bookings using Django REST Framework.
 
-## Running the Seeder
+✅ Features
+
+CRUD for Listings
+
+CRUD for Bookings
+
+DRF ModelViewSet architecture
+
+Router-based API routing
+
+Swagger auto-documentation
+
+Postman test-ready
+
+🚀 API Endpoints (under /api/)
+Listings
+Method	Endpoint	Action
+GET	/api/listings/	List all listings
+POST	/api/listings/	Create listing
+GET	/api/listings/<id>/	Retrieve listing
+PUT	/api/listings/<id>/	Update listing
+DELETE	/api/listings/<id>/	Delete listing
+Bookings
+Method	Endpoint	Action
+GET	/api/bookings/	List all bookings
+POST	/api/bookings/	Create booking
+GET	/api/bookings/<id>/	Retrieve booking
+PUT	/api/bookings/<id>/	Update booking
+DELETE	/api/bookings/<id>/	Delete booking

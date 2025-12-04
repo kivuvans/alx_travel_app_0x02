@@ -27,6 +27,7 @@ class Booking(models.Model):
         return f"Booking for {self.guest_name} at {self.listing.title}"
 
 
+
 class Review(models.Model):
     review_id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name="reviews")
@@ -37,3 +38,8 @@ class Review(models.Model):
 
     def __str__(self):
         return f"Review ({self.rating}/5) - {self.reviewer_name}"
+
+
+
+
+
