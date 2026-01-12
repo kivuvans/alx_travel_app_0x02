@@ -1,23 +1,12 @@
-## Chapa Payment Integration
+## Background Email Notifications
 
-### Features
-- Secure payment initiation using Chapa API
-- Payment verification and status updates
-- Transaction tracking via Payment model
-- Environment variable protection for API keys
-- Email confirmation after successful payment
+This project uses Celery with RabbitMQ to send booking confirmation emails asynchronously.
 
-### Setup
-1. Clone repository
-2. Create `.env` file
-3. Add CHAPA_SECRET_KEY
-4. Run migrations
-5. Start server
+Workflow:
+1. User creates a booking
+2. Django saves booking
+3. Celery task is triggered using delay()
+4. Email is sent in the background without blocking the request
 
-### Testing
-- Chapa sandbox used
-- Payment initiated and verified successfully
-- Status updated to Completed
-
-### Screenshots
-(Attach screenshots of successful payment & DB update)
+Message Broker: RabbitMQ  
+Task Queue: Celery

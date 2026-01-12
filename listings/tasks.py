@@ -51,3 +51,16 @@ def send_payment_confirmation_email(payment_id, recipient_email):
     except Exception as e:
         logger.error(f"Failed to send payment confirmation email: {str(e)}")
         return f"Failed to send email: {str(e)}"
+
+        from celery import shared_task
+from django.core.mail import send_mail
+
+@shared_task
+def send_booking_confirmation(email, booking_id):
+    send_mail(
+        subject='Booking Confirmation',
+        message=f'Your booking #{booking_id} was successful.',
+        from_email=None,
+        recipient_list=[email],
+        fail_silently=False,
+    )

@@ -410,3 +410,13 @@ class PaymentInitiationAPIView(APIView):
                 }, status=status.HTTP_400_BAD_REQUEST)
         
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+
+    from listings.tasks import send_booking_confirmation
+
+def perform_create(self, serializer):
+    booking = serializer.save()
+    send_booking_confirmation.delay(
+        booking.user.email,
+        booking.id
+    )
